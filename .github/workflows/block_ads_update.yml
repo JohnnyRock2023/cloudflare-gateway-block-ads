@@ -14,8 +14,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Force failure
-        run: exit 1
         
       - name: Run the script
         env:
