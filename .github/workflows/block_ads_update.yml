@@ -33,6 +33,7 @@ jobs:
           MSG="⚠️ Збій оновлення Cloudflare AdBlock%0A"
           MSG+="Репозиторій: ${{ github.repository }}%0A"
           MSG+="Гілка: ${{ github.ref_name }}%0A"
+          MSG+="Час: $(date -u '+%Y-%m-%d %H:%M:%S UTC')%0A"
           MSG+="Лог: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             -d "chat_id=${TG_CHAT_ID}" -d "text=${MSG}"
